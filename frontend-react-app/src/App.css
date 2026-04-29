@@ -1,0 +1,122 @@
+/* App.css */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    background-image: url('../public/bg-image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.app::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.window {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.window h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.window h3 {
+    margin-bottom: 25px;
+    font-size: 20px;
+    color: #333;
+}
+
+.auth {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ip-1, .ip-2 {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 24px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.ip-1:focus, .ip-2:focus {
+    outline: none;
+    border: 2px solid rgb(164, 109, 20);
+    box-shadow: 0 0 0 3px rgba(164, 109, 20, 0.2);
+}
+
+.btn {
+    background: rgb(164, 109, 20);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 300px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background-color: rgb(140, 90, 15);
+}
+
+.text_under_auth {
+    color: black;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+    display: block;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.text_under_auth:hover {
+    color: rgb(164, 109, 20);
+    text-decoration: underline;
+}
+
+p {
+    margin: 15px 0;
+    text-align: center;
+    color: #666;
+}

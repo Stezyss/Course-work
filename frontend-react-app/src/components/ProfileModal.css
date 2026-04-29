@@ -1,0 +1,182 @@
+/* src/components/ProfileModal.css */
+
+/* ✅ Общие стили для затемнения и центрирования модального окна */
+/* ✅ Центрирование и исправление наслаивания */
+.modal-overlay {
+    position: fixed !important;   /* Всегда приклеено к экрану */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    
+    /* Делаем фон очень прозрачным, так как фон Личного Кабинета уже темный */
+    background: rgba(0, 0, 0, 0.2) !important; 
+    
+    display: flex !important;
+    justify-content: center !important; /* Центр по горизонтали */
+    align-items: center !important;     /* Центр по вертикали */
+    z-index: 99999 !important;          /* Поверх всего */
+    
+    backdrop-filter: blur(3px);         /* Легкое размытие */
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ✅ Убираем лишние отступы у контента внутри, чтобы центрирование не сбивалось */
+.profile-modal-content {
+    margin: 0 !important; 
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important; /* Отключаем трансформации из других файлов */
+    animation: slideUp 0.3s ease-out; /* Оставляем только анимацию появления */
+}
+
+/* ✅ Анимация появления фона */
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ✅ Анимация выезда окна (уже должна быть, но проверьте) */
+@keyframes slideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+.profile-modal-content {
+    background: #fff;
+    color: #333;
+    width: 90%;
+    max-width: 420px;
+    max-height: 85vh; /* Окно не будет больше экрана */
+    display: flex;
+    flex-direction: column; /* Flex для правильной работы скролла внутри */
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    box-sizing: border-box;
+    position: relative;
+    animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+    flex-shrink: 0; /* Не сжимать шапку */
+}
+
+.profile-modal-header .avatar {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.profile-modal-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+}
+
+.rating-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+.rating-badge.gold { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; box-shadow: 0 2px 8px rgba(255, 165, 0, 0.3); }
+.rating-badge.silver { background: linear-gradient(135deg, #C0C0C0, #808080); color: #000; box-shadow: 0 2px 8px rgba(192, 192, 192, 0.3); }
+.rating-badge.bronze { background: linear-gradient(135deg, #CD7F32, #8B4513); color: #fff; box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3); }
+.rating-badge.default { background: rgba(0, 0, 0, 0.1); color: #333; }
+
+.profile-modal-stats {
+    display: flex;
+    justify-content: space-around;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+.modal-stat-box {
+    text-align: center;
+}
+
+.modal-stat-box span {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.modal-stat-box strong {
+    font-size: 1.2rem;
+    color: #212529;
+}
+
+.history-title {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    color: #333;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Контейнер истории со скроллом */
+.history-list-container {
+    flex: 1; /* Занимает оставшееся место */
+    overflow-y: auto; /* Включает скролл */
+    padding-right: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Стилизация скроллбара */
+.history-list-container::-webkit-scrollbar { width: 6px; }
+.history-list-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+.history-list-container::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+.history-list-container::-webkit-scrollbar-thumb:hover { background: #bbb; }
+
+.history-item {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #adb5bd;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.history-item.won { border-left-color: #4ade80; }
+.history-item.lost { border-left-color: #f87171; }
+.history-item.draw { border-left-color: #fbbf24; }
+
+.history-header { 
+    display: flex; 
+    justify-content: space-between; 
+    color: #6c757d; 
+    font-size: 12px; 
+    margin-bottom: 8px;
+}
+
+.history-players { color: #333; font-weight: 500; }
+
+.history-result { 
+    text-align: right; 
+    margin-top: 8px; 
+    font-weight: bold; 
+    font-size: 0.95rem; 
+}
+
+.rating-up { color: #4ade80; margin-left: 5px; }
+.rating-down { color: #f87171; margin-left: 5px; }
+.rating-draw { color: #fbbf24; margin-left: 5px; }

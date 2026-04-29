@@ -1,0 +1,467 @@
+/* MainPage.css */
+
+.main-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+/* --- Header --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background 0.2s;
+}
+
+.profile-btn:hover { background: rgba(255,255,255,0.3); }
+
+.user-menu-item {
+    color: #333;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.user-menu-item:hover {
+    color: rgb(164, 109, 20);
+    background: rgba(164, 109, 20, 0.1);
+}
+
+.logout-btn {
+    background: transparent;
+    border: 2px solid #dc3545;
+    color: #dc3545;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.logout-btn:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* --- Rooms Container (70% ширины) --- */
+.rooms-container {
+    flex: 1;
+    width: 70%;           /* ✅ Ровно 70% от ширины viewport */
+    margin: 0 auto;       /* ✅ Центрируем по горизонтали */
+    padding: 30px 0;      /* Отступы только сверху/снизу, чтобы не ломать 70% */
+    box-sizing: border-box;
+    display: grid;
+    /* ✅ Карточки сами расставляются: минимум 260px, максимум растягиваются */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    align-content: start;
+}
+
+/* --- Room Card --- */
+.room-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.25);
+    border-color: rgba(164, 109, 20, 0.3);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.player-name::before {
+    content: '♔';
+    font-size: 1.2rem;
+}
+
+.player-rating {
+    background: rgba(164, 109, 20, 0.15);
+    color: rgb(164, 109, 20);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.room-mode {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #555;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    width: fit-content;
+}
+.room-mode.rapid { background: rgba(40, 167, 69, 0.15); color: #28a745; }
+.room-mode.classical { background: rgba(0, 123, 255, 0.15); color: #007bff; }
+.room-mode.blitz { background: rgba(108, 117, 125, 0.15); color: #6c757d; }
+.room-mode.no-time { background: rgba(255, 193, 7, 0.15); color: #856404; }
+
+/* --- Room Actions --- */
+.room-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-white, .btn-black, .btn-watch {
+    flex: 1;
+    min-width: 70px;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.btn-white { background: #fff; color: #333; border: 2px solid #ddd; }
+.btn-white:hover { background: #f8f8f8; border-color: #bbb; }
+.btn-black { background: #333; color: #fff; border: 2px solid #222; }
+.btn-black:hover { background: #222; }
+.btn-watch { background: transparent; color: #666; border: 2px solid #ccc; }
+.btn-watch:hover { background: #f9f9f9; color: rgb(164, 109, 20); border-color: rgb(164, 109, 20); }
+
+/* --- Empty State --- */
+.rooms-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 1rem;
+}
+.rooms-empty button {
+    margin-top: 12px;
+    background: rgb(164, 109, 20);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.rooms-empty button:hover {
+    background: rgb(140, 90, 15);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 900px) {
+    .rooms-container {
+        width: 85%; /* На планшетах чуть шире, чтобы карточки не сжимались слишком сильно */
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        flex-direction: column;
+        padding: 12px 15px;
+        text-align: center;
+        gap: 10px;
+    }
+    .header-right {
+        width: 100%;
+        justify-content: center;
+    }
+    .rooms-container {
+        width: 100%; /* На телефонах на всю ширину */
+        padding: 15px;
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+}
+
+/* ✅ Новые стили для кликабельного никнейма */
+.username-btn {
+    background: linear-gradient(135deg, rgb(164, 109, 20), rgb(140, 90, 15));
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(164, 109, 20, 0.3);
+    margin-right: 10px;
+}
+
+.username-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(164, 109, 20, 0.5);
+    background: linear-gradient(135deg, rgb(140, 90, 15), rgb(120, 75, 10));
+}
+
+.username-btn:active {
+    transform: translateY(0);
+}
+
+/* ✅ Адаптивность для никнейма */
+@media (max-width: 600px) {
+    .username-btn {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+}
+
+/* --- Controls & Filters --- */
+.controls-container {
+  width: 70%;
+  margin: 0 auto 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.create-btn {
+  background: rgb(164, 109, 20);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+.create-btn:hover { background: rgb(140, 90, 15); transform: translateY(-2px); }
+
+.create-form {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding: 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 15px;
+}
+.create-form select, .create-form input {
+  padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+}
+.role-selector { display: flex; gap: 5px; }
+.role-selector label {
+  padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; background: #fff;
+}
+.role-selector label.active { background: rgb(164, 109, 20); color: #fff; border-color: rgb(140, 90, 15); }
+.submit-create-btn {
+  background: rgb(164, 109, 20); color: white; border: none; padding: 12px 16px; border-radius: 6px; cursor: pointer;
+}
+.submit-create-btn:hover { background: rgb(150, 98, 15); }
+
+.filters-grid { display: flex; flex-direction: column; gap: 10px; }
+.filter-row, .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.filters-grid input, .filters-grid select {
+  padding: 8px; border: 1px solid #ddd; border-radius: 6px; flex: 1; min-width: 120px;
+}
+.rating-range { display: flex; gap: 5px; flex: 1; }
+.rating-range input { width: 50%; }
+.sort-toggle {
+  background: #6c757d; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; align-self: flex-start;
+}
+.sort-toggle:hover { background: #5a6268; }
+
+/* --- Room Status & Lock --- */
+.room-status { font-size: 0.85rem; color: #555; margin-top: -5px; }
+.lock-icon { font-size: 0.8rem; color: #dc3545; margin-left: 5px; }
+
+/* --- Disabled Buttons --- */
+.btn-white:disabled, .btn-black:disabled {
+  opacity: 0.4; cursor: not-allowed; background: #e9ecef; border-color: #ccc; color: #6c757d;
+}
+.btn-white:disabled:hover, .btn-black:disabled:hover { transform: none; box-shadow: none; }
+
+/* --- Loading --- */
+.loading-container { text-align: center; padding: 40px; font-size: 1.2rem; color: #333; }
+
+/* Адаптивность для фильтров */
+@media (max-width: 900px) {
+  .controls-container, .rooms-container { width: 85%; }
+}
+@media (max-width: 600px) {
+  .controls-container, .rooms-container { width: 100%; padding: 10px; }
+  .filter-row { flex-direction: column; }
+  .create-form { flex-direction: column; align-items: stretch; }
+}
+
+/* ✅ Добавьте в конец MainPage.css */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  animation: fadeInOverlay 0.2s ease;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+  width: 90%;
+  max-width: 380px;
+  position: relative;
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-content h2 { margin-top: 0; margin-bottom: 20px; text-align: center; color: #333; }
+
+.modal-close {
+  position: absolute;
+  top: 15px; right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  transition: 0.2s;
+}
+.modal-close:hover { color: #dc3545; transform: rotate(90deg); }
+
+.create-form-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-form-modal select,
+.create-form-modal input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ✅ Стили для пустого списка комнат */
+.rooms-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.empty-icon { font-size: 4rem; margin-bottom: 15px; opacity: 0.6; }
+.rooms-empty p { font-size: 1.2rem; font-weight: 600; color: #333; margin: 0 0 8px; }
+.rooms-empty span { font-size: 0.95rem; color: #666; }
+
+.refresh-btn {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.refresh-btn:hover { background: #357abd; }
+
+/* --- Стили для кнопок модального окна пароля --- */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.modal-btn-cancel {
+  background: #f1f3f5;
+  color: #333;
+  border: 1px solid #ced4da;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.modal-btn-cancel:hover { background: #e2e6ea; }
+
+.modal-btn-submit {
+  background: rgb(164, 109, 20);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.modal-btn-submit:hover { background: rgb(140, 90, 15); }
